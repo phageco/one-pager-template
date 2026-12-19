@@ -1,0 +1,14 @@
+{
+  "name": "one-pager-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Letter-size capability one-pager template: HTML/CSS building blocks plus a build step that renders an edge-to-edge PDF and flags overflow.",
+  "scripts": {
+    "example": "node template/build.js examples/example.src.html examples example",
+    "setup": "npx playwright install chromium"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

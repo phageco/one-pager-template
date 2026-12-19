@@ -1,0 +1,116 @@
+/* One-pager template: shared sheet styles. Change the colour variables in :root to apply your own brand. A letter-size sheet on screen and in print; one fluid column on phones. */
+:root{color-scheme:light;--navy:#0d2243;--green:#00ffa3;--gdeep:#007a52;--mint:#e6fff5;--ink:#1a2233;--slate:#5b6b82;--rule:#d5dce6;--paper:#f4f6f9;--desk:#e3e8ef}
+:root[data-theme=dark]{--desk:#081730}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--desk:#081730}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:13px/1.45 "Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.desk{padding:20px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px))}
+.bar{max-width:816px;margin:0 auto 12px;display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.bar small{font-size:12px;color:var(--slate)}
+:root[data-theme=dark] .bar small{color:#c9d0da}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar small{color:#c9d0da}}
+.dl{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:600 13px/1.2 "Inter",sans-serif;text-decoration:none;cursor:pointer}
+:root[data-theme=dark] .dl{background:var(--green);color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dl{background:var(--green);color:var(--navy)}}
+.dl:focus-visible,.btn:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.sheet{width:816px;height:1056px;margin:0 auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.12);overflow:hidden}
+.in{padding:0 44px}
+.hd{background:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:14px 44px;border-bottom:3px solid var(--green)}
+.hd img{height:26px;width:auto}
+.hd .brand{font:700 17px/1 "Inter",sans-serif;letter-spacing:-.01em;color:#fff}
+.hd span{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;color:#c9d0da}
+h1{font:700 34px/1.1 "Inter",sans-serif;letter-spacing:-.03em;margin:30px 0 10px;color:var(--navy);max-width:21em}
+.sub{font-size:15px;line-height:1.5;color:var(--slate);margin:0;max-width:46em}
+h2{font:600 12px/1.2 "Inter",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--slate);margin:0 0 10px}
+/* destination cards: who gets what */
+.dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.d{background:var(--navy);color:#fff;border-radius:14px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.d .who{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.d b{font:600 20px/1.2 "Inter",sans-serif;letter-spacing:-.015em}
+.d p{margin:0;font-size:13px;color:#c9d0da;line-height:1.45}
+/* figures: big number + line */
+.figs{display:grid;gap:12px}
+.g{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--rule);padding-top:10px}
+.g .v{font:400 32px/1 "Bebas Neue",Impact,sans-serif;color:var(--navy);white-space:nowrap}
+.g p{margin:0;font-size:12.5px;color:var(--slate)}
+.g p b{color:var(--ink);font-weight:600}
+/* menu of use cases to pick from */
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:uc}
+.uc{border:1px solid var(--rule);border-radius:12px;padding:13px 14px 14px;display:flex;gap:12px;align-items:flex-start;background:var(--paper)}
+.uc{counter-increment:uc}
+.uc::before{content:counter(uc);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--navy);color:var(--green);font:700 13px/1 "Inter",sans-serif}
+.uc b{display:block;font-size:13.5px;line-height:1.25;color:var(--navy);margin-bottom:3px}
+.uc p{margin:0;font-size:12px;line-height:1.4;color:var(--slate)}
+/* steps: how the work gets done */
+.steps{display:flex;list-style:none;margin:0;padding:0}
+.steps li{flex:1 1 0;padding:9px 8px 9px 18px;font-size:11.5px;line-height:1.3;color:var(--slate);background:var(--paper);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);margin-right:-6px}
+.steps li:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);padding-left:12px}
+.steps li b{display:block;font-size:12.5px;color:var(--ink);font-weight:600}
+.steps .f{background:var(--green);color:var(--navy)}
+.steps .f b{color:var(--navy)}
+.steps .gv{background:var(--navy);color:#c9d0da;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,10px 50%);margin-right:0}
+.steps .gv b{color:var(--green)}
+.steps.stack{flex-direction:column;gap:5px}
+.steps.stack li,.steps.stack li:first-child,.steps.stack .gv{clip-path:none;margin:0;border-radius:8px;padding:7px 12px}
+.cap{font-size:11px;color:var(--slate);margin:6px 2px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.sec{margin-top:24px}
+/* closing band */
+.ft{margin-top:auto;background:var(--navy);color:#c9d0da;padding:18px 44px}
+.ft-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ft b{color:#fff;font-size:15px;display:block;margin-bottom:3px}
+.ft p{margin:0;font-size:12px;max-width:62ch}
+.btn{display:inline-flex;padding:9px 18px;border-radius:999px;background:var(--green);color:var(--navy);font:600 13px/1.2 "Inter",sans-serif;text-decoration:none;white-space:nowrap}
+@media screen and (max-width:880px){
+ .desk{padding:0}
+ .bar{margin:0;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));justify-content:space-between}
+ .sheet{width:auto;height:auto;box-shadow:none}
+ .in,.hd,.ft{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ h1{font-size:27px;margin-top:24px}
+ .dest,.two,.menu{grid-template-columns:minmax(0,1fr)}
+ .dest{margin-top:22px;gap:10px}
+ .two{gap:26px}
+ .steps{flex-direction:column;gap:4px}
+ .steps li,.steps li:first-child,.steps .f,.steps .gv{clip-path:none;margin:0;border-radius:6px;padding:9px 12px}
+ .ft{margin-top:30px}
+ .ft-row{flex-wrap:wrap}
+}
+@media screen and (min-width:560px) and (max-width:880px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:480px){.hd span{display:none}}
+@media print{
+ @page{size:letter;margin:.4in}
+ html,body{background:#fff}
+ .desk{padding:0}
+ .bar{display:none}
+ .sheet{box-shadow:none;width:816px;height:1056px;zoom:.88;margin:0 auto;break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* stages: program stages as columns, each with numbered line items (numbers run across the sheet) */
+.stages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;counter-reset:li}
+.stage>b{display:block;background:var(--navy);color:var(--green);font:600 12px/1.2 "Inter",sans-serif;letter-spacing:.02em;padding:8px 10px 8px 12px;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%);margin-bottom:8px}
+.stage ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.stage.wide ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stage li{counter-increment:li;background:var(--paper);border-radius:8px;padding:8px 8px 8px 34px;min-height:36px;display:flex;align-items:center;position:relative;font-size:12px;line-height:1.25;color:var(--navy);font-weight:600}
+.stage li::before{content:counter(li);position:absolute;left:8px;top:50%;margin-top:-9.5px;width:19px;height:19px;border-radius:5px;background:var(--navy);color:var(--green);font:700 11px/19px "Inter",sans-serif;text-align:center}
+.stage li strong{display:block;font-size:12px;line-height:1.25;color:var(--navy);font-weight:600;margin-bottom:1px}
+@media screen and (max-width:880px){.stages{grid-template-columns:minmax(0,1fr)}.stage.wide ul{grid-template-columns:minmax(0,1fr)}.stage>b{clip-path:none;border-radius:6px}}
+/* map: same numbered line items, laid out as a 3-column domain map with flat headers (no flow implied) */
+.stages.map{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+.stages.map .stage>b{clip-path:none;border-radius:6px;margin-bottom:6px}
+.stages.map .stage ul{gap:4px}
+.stages.map .stage li{min-height:30px;padding:6px 8px 6px 34px}
+.figrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.figrow .g{grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:12px}
+@media screen and (max-width:880px){.stages.map,.figrow{grid-template-columns:minmax(0,1fr)}}
+@media screen and (min-width:560px) and (max-width:880px){.stages.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* icons: line-item icons in place of numbers. Put an svg.ic with a use element pointing at an icon id first in the li (ids come from template/icons.json) and add .icons to .stages */
+.stages.icons .stage li{counter-increment:none}
+.stages.icons .stage li::before{display:none}
+.stage li .ic{position:absolute;left:8px;top:50%;margin-top:-11px;width:22px;height:22px;color:var(--gdeep);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stages.icons .stage li{padding-left:38px}
+/* govrow: full-width governance row, navy label then inline icon items */
+.govrow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,auto) repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
+.govrow>b{background:var(--navy);color:var(--green);font:600 12px/1.2 "Inter",sans-serif;padding:8px 12px;border-radius:6px;display:flex;align-items:center}
+.govrow ul{display:contents}
+.govrow li{background:var(--mint)!important}
+@media screen and (max-width:880px){.govrow{grid-template-columns:minmax(0,1fr)}}

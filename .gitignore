@@ -1,0 +1,9 @@
+node_modules/
+out/
+# Keep real content out of the template repo: build your own pages in a private repo or folder.
+private/
+*.csv
+*.xlsx
+*.json.bak
+.env
+.DS_Store
